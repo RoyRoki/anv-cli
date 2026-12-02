@@ -13,7 +13,7 @@ anv
 You can also run it without installing: `npx @rokiroy/anv` or `pnpm dlx @rokiroy/anv`. When using a temporary installation, the agent can use the same invocation followed by a command, for example `npx @rokiroy/anv latest`.
 
 1. Run `anv` in your own terminal and paste a single-line secret. Input is hidden.
-2. Enter a name, such as `vps ssh password`.
+2. Enter a name, such as `vps ssh password`, or leave it blank to use the current timestamp.
 3. Use the left or right arrow key to choose whether to save it, then press Enter. A passphrase is optional: enter one to encrypt the vault, or leave it empty for a local vault without encryption.
 4. Tell your agent to run `anv latest` or `anv search vps ssh`.
 

@@ -59,7 +59,7 @@ async function main() {
   if (cmd === '--version' || cmd === '-v') return console.log('0.1.1');
   if (!cmd) {
     const value = await prompt('Paste secret: ', true); if (!value) throw Error('Secret cannot be empty.');
-    const name = (await prompt('Name or tags: ')).trim(); if (!name) throw Error('Name cannot be empty.');
+    const name = (await prompt('Name or tags (optional): ')).trim() || new Date().toISOString();
     if (await toggle()) { let password, data; if (existsSync(vaultPath)) ({ password, data } = await unlock()); else { console.log('A passphrase encrypts saved secrets. Leave it empty to save locally without encryption.'); password = await prompt('Vault passphrase (optional): ', true); if (password && password !== await prompt('Confirm vault passphrase: ', true)) throw Error('Passphrases do not match.'); if (!password) console.log('Local vault: saved secrets are not encrypted.'); data = {};  } Object.defineProperty(data, name, { value, enumerable: true, configurable: true, writable: true }); write(vaultPath, password ? encrypt(data, password) : { version: 2, type: 'local', data }); }
     publish(name, value); console.log('Shared for 15 minutes. Tell your agent: run `anv latest` or `anv search ' + name + '`.'); return;
   }
