@@ -1,13 +1,28 @@
 {
   "name": "@rokiroy/anv",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Share local secrets with your coding agent, deliberately and briefly.",
   "type": "module",
-  "bin": { "anv": "bin/anv.js" },
-  "files": ["bin", "README.md", "LICENSE"],
-  "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test" },
-  "repository": { "type": "git", "url": "https://github.com/RoyRoki/anv-cli.git" },
+  "bin": {
+    "anv": "bin/anv.js"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RoyRoki/anv-cli.git"
+  },
   "license": "MIT",
-  "publishConfig": { "access": "public" }
+  "publishConfig": {
+    "access": "public"
+  }
 }
