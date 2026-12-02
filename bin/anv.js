@@ -40,9 +40,9 @@ function prompt(label, hidden = false) {
   return new Promise((resolve, reject) => {
     if (!process.stdin.isTTY || !process.stdout.isTTY) return reject(Error('Interactive input requires a terminal.'));
     const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: true });
-    if (hidden) { rl._writeToOutput = function (s) { if (!this.muted) this.output.write(s); }; }
+    if (hidden) { rl._writeToOutput = function (s) { this.output.write(this.maskInput && !this.redrawing ? '*'.repeat([...s].length) : s); }; rl._refreshLine = function () { const previous = this.line; this.line = '*'.repeat([...previous].length); this.redrawing = true; try { readline.Interface.prototype._refreshLine.call(this); } finally { this.line = previous; this.redrawing = false; } }; }
     rl.question(label, answer => { rl.close(); if (hidden) process.stdout.write('\n'); resolve(answer); });
-    if (hidden) rl.muted = true;
+    if (hidden) rl.maskInput = true;
     rl.on('SIGINT', () => { rl.close(); reject(Error('Cancelled.')); });
   });
 }
