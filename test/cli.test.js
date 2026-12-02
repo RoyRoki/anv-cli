@@ -26,3 +26,13 @@ test('interactive input is never accepted from a pipe', () => {
   assert.match(result.stderr, /requires a terminal/);
   assert.doesNotMatch(result.stdout + result.stderr, /secret\n/);
 });
+test('local vault can be listed and shared without a passphrase', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'anv-test-'));
+  const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8', env: { ...process.env, ANV_HOME: dir } });
+  try {
+    writeFileSync(join(dir, 'vault.json'), JSON.stringify({ version: 2, type: 'local', data: { 'vps ssh': 'example' } }));
+    assert.match(run('saved').stdout, /vps ssh/);
+    assert.equal(run('share', 'vps ssh').status, 0);
+    assert.match(run('latest').stdout, /vps ssh: example/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

@@ -14,12 +14,12 @@ const help = `anv — share secrets with a local agent
   anv                 Add a secret interactively
   anv latest          Show the most recently shared secret
   anv search <words>  Find a currently shared secret by name
-  anv saved           List encrypted saved secret names
-  anv share <name>    Unlock and share a saved secret for 15 minutes
+  anv saved           List saved secret names
+  anv share <name>    Share a saved secret for 15 minutes
   anv clear           Remove all currently shared secrets
   anv help            Show this help
 
-Shared secrets expire after 15 minutes. Saved secrets are encrypted with a passphrase.`;
+Shared secrets expire after 15 minutes. Saved secrets are stored locally; a passphrase is optional.`;
 function init() { mkdirSync(dir, { recursive: true, mode: 0o700 }); chmodSync(dir, 0o700); }
 function write(path, value) {
   init();
@@ -48,19 +48,19 @@ function prompt(label, hidden = false) {
 }
 function toggle() { return new Promise((resolve, reject) => {
   if (!process.stdin.isTTY) return reject(Error('Interactive input requires a terminal.'));
-  let enabled = false; const draw = () => process.stdout.write(`\rSave encrypted for later? ${enabled ? 'Yes' : 'No '} (←/→ toggle, Enter confirm) `); draw();
+  let enabled = false; const draw = () => process.stdout.write(`\rSave for later? ${enabled ? 'Yes' : 'No '} (←/→ toggle, Enter confirm) `); draw();
   readline.emitKeypressEvents(process.stdin); process.stdin.setRawMode(true); process.stdin.resume();
   const onKey = (_, key) => { if (key.name === 'left' || key.name === 'right' || key.name === 'space') { enabled = !enabled; draw(); } else if (key.name === 'return' || key.name === 'enter' || (key.ctrl && key.name === 'c')) { process.stdin.off('keypress', onKey); process.stdin.setRawMode(false); process.stdin.pause(); process.stdout.write('\n'); if (key.ctrl) reject(Error('Cancelled.')); else resolve(enabled); } }; process.stdin.on('keypress', onKey);
 }); }
-async function unlock() { const password = await prompt('Vault passphrase: ', true); if (!password) throw Error('Passphrase cannot be empty.'); try { return { password, data: decrypt(read(vaultPath), password) }; } catch { throw Error('Could not unlock vault (wrong passphrase or damaged vault).'); } }
+async function unlock() { const box = read(vaultPath); if (box.version === 2 && box.type === 'local') return { password: '', data: box.data }; const password = await prompt('Vault passphrase: ', true); try { return { password, data: decrypt(box, password) }; } catch { throw Error('Could not unlock vault (wrong passphrase or damaged vault).'); } }
 async function main() {
   const [cmd, ...args] = process.argv.slice(2);
   if (cmd === 'help' || cmd === '--help' || cmd === '-h') return console.log(help);
-  if (cmd === '--version' || cmd === '-v') return console.log('0.1.0');
+  if (cmd === '--version' || cmd === '-v') return console.log('0.1.1');
   if (!cmd) {
     const value = await prompt('Paste secret: ', true); if (!value) throw Error('Secret cannot be empty.');
     const name = (await prompt('Name or tags: ')).trim(); if (!name) throw Error('Name cannot be empty.');
-    if (await toggle()) { let password, data; if (existsSync(vaultPath)) ({ password, data } = await unlock()); else { password = await prompt('Create vault passphrase: ', true); if (!password) throw Error('Passphrase cannot be empty.'); if (password !== await prompt('Confirm vault passphrase: ', true)) throw Error('Passphrases do not match.'); data = {}; } Object.defineProperty(data, name, { value, enumerable: true, configurable: true, writable: true }); write(vaultPath, encrypt(data, password)); }
+    if (await toggle()) { let password, data; if (existsSync(vaultPath)) ({ password, data } = await unlock()); else { console.log('A passphrase encrypts saved secrets. Leave it empty to save locally without encryption.'); password = await prompt('Vault passphrase (optional): ', true); if (password && password !== await prompt('Confirm vault passphrase: ', true)) throw Error('Passphrases do not match.'); if (!password) console.log('Local vault: saved secrets are not encrypted.'); data = {};  } Object.defineProperty(data, name, { value, enumerable: true, configurable: true, writable: true }); write(vaultPath, password ? encrypt(data, password) : { version: 2, type: 'local', data }); }
     publish(name, value); console.log('Shared for 15 minutes. Tell your agent: run `anv latest` or `anv search ' + name + '`.'); return;
   }
   if (cmd === 'clear') { if (existsSync(sharePath)) unlinkSync(sharePath); console.log('Current shares cleared.'); return; }
