@@ -17,7 +17,7 @@ Alternatively, with Go installed:
 go install github.com/RoyRoki/anv-cli@latest
 ```
 
-Ensure `$(go env GOPATH)/bin` is on your PATH. The previous JavaScript npm package is no longer maintained; the Go CLI reads its existing local shares and vaults. The Go CLI supports macOS and Linux.
+This installs the binary as `anv-cli` in `$(go env GOPATH)/bin`; rename or symlink it to `anv` if you prefer. Ensure that directory is on your PATH. The previous JavaScript npm package is no longer maintained; the Go CLI reads its existing local shares and vaults. The Go CLI supports macOS and Linux.
 
 1. Run `anv` in your own terminal and paste a single-line secret. Input is hidden.
 2. Enter a name, such as `vps ssh password`, or leave it blank to use the current timestamp.
