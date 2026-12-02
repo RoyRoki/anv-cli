@@ -19,14 +19,24 @@ go install github.com/RoyRoki/anv-cli@latest
 
 This installs the binary as `anv-cli` in `$(go env GOPATH)/bin`; rename or symlink it to `anv` if you prefer. Ensure that directory is on your PATH. The Go CLI supports macOS and Linux, and reads existing local shares and vaults from the older JavaScript version.
 
-### npm (legacy JavaScript version)
+### npm, npx, or pnpm
 
-The npm package installs the older JavaScript CLI (v0.1.1), not the Go release. It is no longer maintained. Use a GitHub release above for the current Go CLI.
+Install the Go CLI using npm or pnpm:
 
 ```sh
 npm install -g @rokiroy/anv
 # or: pnpm add -g @rokiroy/anv
+anv
 ```
+
+Run it without a global install:
+
+```sh
+npx @rokiroy/anv
+# or: pnpm dlx @rokiroy/anv
+```
+
+The npm package contains the Go binaries for macOS and Linux on Intel and ARM. Node.js is only needed to run npm, npx, or pnpm.
 
 1. Run `anv` in your own terminal and paste a single-line secret. Input is hidden.
 2. Enter a name, such as `vps ssh password`, or leave it blank to use the current timestamp.

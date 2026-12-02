@@ -1,0 +1,12 @@
+{
+  "name": "@rokiroy/anv",
+  "version": "0.2.0",
+  "description": "Share local secrets with coding agents using the anv Go CLI.",
+  "bin": { "anv": "npm/bin/anv" },
+  "files": ["npm/bin/anv", "npm/dist", "README.md", "LICENSE"],
+  "os": ["darwin", "linux"],
+  "cpu": ["x64", "arm64"],
+  "repository": { "type": "git", "url": "git+https://github.com/RoyRoki/anv-cli.git" },
+  "license": "MIT",
+  "publishConfig": { "access": "public" }
+}
