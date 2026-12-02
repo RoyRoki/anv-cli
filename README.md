@@ -5,12 +5,12 @@ Share a secret with a coding agent running on your computer. Paste it into a hid
 Requires Node.js 20 or later. Install with npm or pnpm:
 
 ```sh
-npm install -g @royroki/anv
-# or: pnpm add -g @royroki/anv
+npm install -g @rokiroy/anv
+# or: pnpm add -g @rokiroy/anv
 anv
 ```
 
-You can also run it without installing: `npx @royroki/anv` or `pnpm dlx @royroki/anv`. When using a temporary installation, the agent can use the same invocation followed by a command, for example `npx @royroki/anv latest`.
+You can also run it without installing: `npx @rokiroy/anv` or `pnpm dlx @rokiroy/anv`. When using a temporary installation, the agent can use the same invocation followed by a command, for example `npx @rokiroy/anv latest`.
 
 1. Run `anv` in your own terminal and paste a single-line secret. Input is hidden.
 2. Enter a name, such as `vps ssh password`.

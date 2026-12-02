@@ -1,5 +1,5 @@
 {
-  "name": "@royroki/anv",
+  "name": "@rokiroy/anv",
   "version": "0.1.0",
   "description": "Share local secrets with your coding agent, deliberately and briefly.",
   "type": "module",
