@@ -21,10 +21,11 @@ import (
 	"golang.org/x/term"
 )
 
-const version = "0.2.0"
+const version = "0.3.0"
 const help = `anv — share secrets with a local agent
 
   anv                 Add a secret interactively
+  anv "secret"        Quickly share a secret (visible in shell history)
   anv latest          Show the most recently shared secret
   anv search <words>  Find a currently shared secret by name
   anv saved           List saved secret names
@@ -75,7 +76,7 @@ func writeJSON(p string, value any) error {
 	if err := os.MkdirAll(home, 0700); err != nil {
 		return err
 	}
-	if err := os.Chmod(home, 0700); err != nil {
+	if err := secureDirectory(home); err != nil {
 		return err
 	}
 	b, err := json.Marshal(value)
@@ -474,7 +475,21 @@ func run(args []string) error {
 		}
 		fmt.Println("Shared for 15 minutes. Tell your agent to run `anv latest`.")
 	default:
-		return fmt.Errorf("unknown command: %s. Run anv help", cmd)
+		// The one-argument shortcut shares immediately without persisting to the vault.
+		value := cmd
+		if cmd == "--" && len(args) == 1 {
+			value = args[0]
+		} else if len(args) != 0 || strings.HasPrefix(cmd, "-") {
+			return errors.New("unknown command or option; run anv help")
+		}
+		if value == "" {
+			return errors.New("secret cannot be empty")
+		}
+		name := time.Now().UTC().Format("2006-01-02T15:04:05.000Z")
+		if err := publish(name, value); err != nil {
+			return err
+		}
+		fmt.Println("Shared for 15 minutes. Tell your agent to run `anv latest`.")
 	}
 	return nil
 }

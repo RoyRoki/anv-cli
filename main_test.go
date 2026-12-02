@@ -65,3 +65,22 @@ func TestLocalVaultCompatibility(t *testing.T) {
 		t.Fatalf("%v %v", items, err)
 	}
 }
+
+func TestQuickShare(t *testing.T) {
+	old := home
+	home = t.TempDir()
+	defer func() { home = old }()
+	if err := run([]string{"test secret"}); err != nil {
+		t.Fatal(err)
+	}
+	items, err := shares()
+	if err != nil || len(items) != 1 || items[0].Value != "test secret" {
+		t.Fatalf("%v %v", items, err)
+	}
+	if exists(path("vault.json")) {
+		t.Fatal("shortcut must not save to vault")
+	}
+	if err := run([]string{"--", "-secret"}); err != nil {
+		t.Fatal(err)
+	}
+}

@@ -1,3 +1,3 @@
 *.go linguist-language=Go
-npm/bin/anv linguist-vendored
+npm/bin/* linguist-vendored
 scripts/build-npm.sh linguist-vendored
