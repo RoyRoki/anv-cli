@@ -2,15 +2,22 @@
 
 Share a secret with a coding agent running on your computer. Paste it into a hidden terminal prompt, give it a searchable name, and choose whether to save a copy.
 
-Requires Node.js 20 or later. Install with npm or pnpm:
+## Install
+
+Download the archive for your system from [GitHub Releases](https://github.com/RoyRoki/anv-cli/releases), extract it, and put `anv` on your PATH. For example on Apple Silicon:
 
 ```sh
-npm install -g @rokiroy/anv
-# or: pnpm add -g @rokiroy/anv
-anv
+curl -L https://github.com/RoyRoki/anv-cli/releases/latest/download/anv-darwin-arm64.tar.gz | tar xz
+sudo mv anv /usr/local/bin/anv
 ```
 
-You can also run it without installing: `npx @rokiroy/anv` or `pnpm dlx @rokiroy/anv`. When using a temporary installation, the agent can use the same invocation followed by a command, for example `npx @rokiroy/anv latest`.
+Alternatively, with Go installed:
+
+```sh
+go install github.com/RoyRoki/anv-cli@latest
+```
+
+Ensure `$(go env GOPATH)/bin` is on your PATH. The previous JavaScript npm package is no longer maintained; the Go CLI reads its existing local shares and vaults. The Go CLI supports macOS and Linux.
 
 1. Run `anv` in your own terminal and paste a single-line secret. Input is hidden.
 2. Enter a name, such as `vps ssh password`, or leave it blank to use the current timestamp.
@@ -36,8 +43,9 @@ Set `ANV_HOME` to change the storage directory. The directory should be private 
 ## Development
 
 ```sh
-npm test
-npm pack --dry-run
+go test ./...
+go vet ./...
+go build ./...
 ```
 
 Report security issues privately as described in [SECURITY.md](SECURITY.md).
