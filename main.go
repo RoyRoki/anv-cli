@@ -21,7 +21,7 @@ import (
 	"golang.org/x/term"
 )
 
-const version = "0.3.0"
+const version = "0.3.1"
 const help = `anv — share secrets with a local agent
 
   anv                 Add a secret interactively

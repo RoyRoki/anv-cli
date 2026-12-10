@@ -1,12 +1,53 @@
 {
   "name": "@rokiroy/anv",
-  "version": "0.3.0",
-  "description": "Share local secrets with coding agents using the anv Go CLI.",
-  "bin": { "anv": "npm/bin/anv.js" },
-  "files": ["npm/bin/anv.js", "npm/dist", "README.md", "LICENSE"],
-  "os": ["darwin", "linux", "win32"],
-  "cpu": ["x64", "arm64"],
-  "repository": { "type": "git", "url": "git+https://github.com/RoyRoki/anv-cli.git" },
+  "version": "0.3.1",
+  "description": "Share API keys, tokens and passwords with local AI coding agents (Claude Code, Codex, Cursor) without pasting them into chat. Single Go binary for macOS, Linux and Windows.",
+  "keywords": [
+    "secrets",
+    "secret-sharing",
+    "ai-agent",
+    "coding-agent",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli",
+    "api-key",
+    "credentials",
+    "cli",
+    "golang",
+    "windows",
+    "macos",
+    "linux",
+    "security"
+  ],
+  "homepage": "https://github.com/RoyRoki/anv-cli#readme",
+  "bugs": {
+    "url": "https://github.com/RoyRoki/anv-cli/issues"
+  },
+  "bin": {
+    "anv": "npm/bin/anv.js"
+  },
+  "files": [
+    "npm/bin/anv.js",
+    "npm/dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RoyRoki/anv-cli.git"
+  },
   "license": "MIT",
-  "publishConfig": { "access": "public" }
+  "publishConfig": {
+    "access": "public"
+  }
 }
