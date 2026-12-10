@@ -31,7 +31,8 @@
     "npm/bin/anv.js",
     "npm/dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "llms.txt"
   ],
   "os": [
     "darwin",
