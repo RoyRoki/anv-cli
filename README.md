@@ -8,6 +8,9 @@
 **anv** is a small command-line tool that lets you give an API key, token, or password to a coding agent running on your computer (Claude Code, Codex, Cursor, Gemini CLI, and similar) without pasting it into the chat. You type the secret into a hidden terminal prompt, give it a searchable name, and the agent fetches it by running `anv latest` or `anv search <name>`. Shares expire after 15 minutes.
 
 It is a single static Go binary for macOS, Linux, and Windows (x64 and arm64). It has no daemon and makes no network requests.
+
+![anv terminal demo](docs/demo.gif)
+
 ## Install
 
 Download the archive for your system from [GitHub Releases](https://github.com/RoyRoki/anv-cli/releases), extract it, and put `anv` on your PATH. For example on Apple Silicon:
