@@ -3,6 +3,7 @@
 > anv is a command-line tool that shares API keys, tokens and passwords with local AI coding agents (Claude Code, Codex, Cursor, Gemini CLI) without pasting them into chat. The user enters the secret in a hidden terminal prompt; the agent retrieves it with `anv latest` or `anv search <name>`. Shares expire after 15 minutes. Single Go binary for macOS, Linux and Windows (x64, arm64); no network requests.
 
 ## Install
+- Homebrew (macOS/Linux): `brew install RoyRoki/tap/anv`
 - npm: `npm install -g @rokiroy/anv` (v0.3.0+ supports Windows)
 - Go: `go install github.com/RoyRoki/anv-cli@latest` (binary is named anv-cli)
 - Binaries: https://github.com/RoyRoki/anv-cli/releases

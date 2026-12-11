@@ -19,6 +19,12 @@ sudo mv anv /usr/local/bin/anv
 
 Windows users can install with npm or download the Windows zip from [GitHub Releases](https://github.com/RoyRoki/anv-cli/releases). Extract `anv.exe` and add its folder to PATH.
 
+Alternatively, on macOS or Linux with Homebrew:
+
+```sh
+brew install RoyRoki/tap/anv
+```
+
 Alternatively, with Go installed:
 
 ```sh
