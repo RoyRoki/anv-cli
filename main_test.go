@@ -2,7 +2,9 @@ package main
 
 import (
 	"encoding/json"
+	"io"
 	"os"
+	"strings"
 	"testing"
 	"time"
 )
@@ -82,5 +84,47 @@ func TestQuickShare(t *testing.T) {
 	}
 	if err := run([]string{"--", "-secret"}); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestSavedAndListJSON(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("ANV_HOME", home)
+
+	if err := publish("API_KEY", "super-secret-value"); err != nil {
+		t.Fatalf("publish failed: %v", err)
+	}
+
+	oldStdout := os.Stdout
+	r, w, err := os.Pipe()
+	if err != nil {
+		t.Fatalf("pipe failed: %v", err)
+	}
+	os.Stdout = w
+
+	runErr := run([]string{"list", "--json"})
+	_ = w.Close()
+	os.Stdout = oldStdout
+	if runErr != nil {
+		t.Fatalf("run list --json failed: %v", runErr)
+	}
+
+	outBytes, err := io.ReadAll(r)
+	if err != nil {
+		t.Fatalf("read stdout failed: %v", err)
+	}
+	out := string(outBytes)
+	if strings.Contains(out, "super-secret-value") {
+		t.Fatalf("JSON output leaked secret value: %s", out)
+	}
+	var parsed []struct {
+		Name    string `json:"name"`
+		Expires int64  `json:"expires"`
+	}
+	if err := json.Unmarshal([]byte(strings.TrimSpace(out)), &parsed); err != nil {
+		t.Fatalf("invalid JSON output %q: %v", out, err)
+	}
+	if len(parsed) != 1 || parsed[0].Name != "API_KEY" || parsed[0].Expires == 0 {
+		t.Fatalf("unexpected parsed output: %+v", parsed)
 	}
 }
