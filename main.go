@@ -442,7 +442,37 @@ func run(args []string) error {
 		if !found {
 			return errors.New("no active secret found")
 		}
+	case "list":
+		jsonOut := len(args) > 0 && args[0] == "--json"
+		items, err := shares()
+		if err != nil {
+			return err
+		}
+		if jsonOut {
+			type activeItem struct {
+				Name    string `json:"name"`
+				Expires int64  `json:"expires"`
+			}
+			out := make([]activeItem, 0, len(items))
+			for _, s := range items {
+				out = append(out, activeItem{Name: s.Name, Expires: s.Expires})
+			}
+			b, err := json.Marshal(out)
+			if err != nil {
+				return err
+			}
+			fmt.Println(string(b))
+			break
+		}
+		if len(items) == 0 {
+			fmt.Println("No active shares.")
+		} else {
+			for _, s := range items {
+				fmt.Printf("%s (expires %s)\n", s.Name, time.UnixMilli(s.Expires).Format(time.RFC3339))
+			}
+		}
 	case "saved":
+		jsonOut := len(args) > 0 && args[0] == "--json"
 		data, _, err := unlock()
 		if err != nil {
 			return err
@@ -452,6 +482,14 @@ func run(args []string) error {
 			names = append(names, name)
 		}
 		sort.Strings(names)
+		if jsonOut {
+			b, err := json.Marshal(names)
+			if err != nil {
+				return err
+			}
+			fmt.Println(string(b))
+			break
+		}
 		if len(names) == 0 {
 			fmt.Println("No saved secrets.")
 		} else {
